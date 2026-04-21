@@ -1,0 +1,555 @@
+---
+title: "TYCD Assessment Project"
+subtitle: "Calibrated Scoring Architecture"
+format:
+  revealjs:
+    theme: default
+    css: ias.css
+    slide-number: true
+    logo: IAS_Logo_Color.jpg
+    transition: slide
+    chalkboard: true
+    preview-links: auto
+editor: visual
+---
+
+## Overview
+
+### Section 1: The System and Theory of Action
+
+------------------------------------------------------------------------
+
+## Theory of Action
+
+```{r, include=FALSE}
+library(ggplot2)
+library(grid)
+
+# 1. Create the data for the boxes
+nodes <- data.frame(
+  id = 1:4,
+  x = c(1, 2.5, 4, 5.5),
+  y = 1,
+  title = c("1. High Quality\nTests",
+            "2. Relevant\nData-Informed\nDecisions",
+            "3. Deep\nEngagement\nwith Standards",
+            "4. Student\nImprovement"),
+  body = c("Measuring state\nstandards aligned\nstrictly to district\npacing, scope, and\nsequence.",
+           "Providing teachers\nwith immediate,\nactionable feedback.",
+           "Tailoring high-quality\ninstructional\nmaterials (HQIM) to\nexactly what a\nstudent needs.",
+           "Higher proficiency\nand undeniable\ngrowth on state\nassessments."),
+  color = c("#00213d", "#00213d", "#00213d", "#5ba065")
+)
+
+# 2. Create data for the arrows
+arrows <- data.frame(
+  x = c(1.6, 3.1, 4.6),
+  xend = c(1.9, 3.4, 4.9),
+  y = 1,
+  yend = 1
+)
+
+# 3. Build the Plot
+ggplot(nodes) +
+  # Draw the main boxes (Header part)
+  geom_rect(aes(xmin = x - 0.6, xmax = x + 0.6, ymin = 0.9, ymax = 1.3, fill = color)) +
+  # Draw the white body part of the boxes
+  geom_rect(aes(xmin = x - 0.6, xmax = x + 0.6, ymin = 0.5, ymax = 0.9),
+            fill = "white", color = "black", linewidth = 0.5) +
+  # Outline the header part to match
+  geom_rect(aes(xmin = x - 0.6, xmax = x + 0.6, ymin = 0.9, ymax = 1.3),
+            fill = NA, color = "black", linewidth = 0.5) +
+  # Add the Title Text (in the colored header)
+  geom_text(aes(x = x, y = 1.1, label = title), color = "white",
+            fontface = "bold", size = 4.5, lineheight = 0.9) +
+  # Add the Body Text
+  geom_text(aes(x = x, y = 0.7, label = body), color = "black",
+            size = 3.5, lineheight = 0.9, vjust = 0.5) +
+  # Add the Arrows
+  geom_segment(data = arrows, aes(x = x, y = y, xend = xend, yend = yend),
+               arrow = arrow(length = unit(0.3, "cm"), type = "closed"),
+               linewidth = 1.5, color = "grey40") +
+  # Manual Fill Scale
+  scale_fill_identity() +
+  # Title of the whole chart
+  labs(title = "The Ideal Engine for Educational Growth") +
+  # Theming
+  theme_void() +
+  theme(
+    plot.title = element_text(hjust = 0.05, size = 22, face = "bold",
+                              family = "serif", margin = margin(b = 20)),
+    plot.background = element_rect(fill = "white", color = NA),
+    plot.margin = margin(20, 20, 20, 20)
+  ) +
+  coord_cartesian(ylim = c(0.4, 1.5))
+```
+
+**The Problem:** Current assessments are disconnected from what teachers actually teach — providing broad screening data that arrives too late to influence instruction.
+
+**Our Proposed Chain of Impact:**
+
+$$\text{Better Tests} \rightarrow $$ $$\text{More Relevant Data} \rightarrow$$ $$\text{Greater Teacher Engagement} \rightarrow$$ $$\text{Better Instruction}$$
+
+::: notes
+The core idea is straightforward: if the test measures what teachers are actually teaching right now, and results come back fast, teachers will use the data. And if teachers use the data, instruction improves.
+:::
+
+------------------------------------------------------------------------
+
+## Through-Year Assessment Structure
+
+The system replaces one end-of-year test with **four quarterly assessments** per subject:
+
+|                        | Details                  |
+|------------------------|--------------------------|
+| Assessments per year   | 4 (one per quarter)      |
+| Items per assessment   | 20                       |
+| Standards per quarter  | 4 (5 items per standard) |
+| Total items per year   | 80                       |
+| Total standards / year | 16                       |
+
+-   Each quarter's assessment is tightly aligned to what is being taught **that quarter**
+-   Results feed into a single cumulative scaled score for accountability
+
+::: notes
+Rather than one high-stakes snapshot at the end of the year, we get four windows into student progress. Each window is short — 20 items — so it's low burden on instructional time while still providing reliable signal at the standard level.
+:::
+
+------------------------------------------------------------------------
+
+## Local Control: Districts Choose What Is Assessed
+
+**The Core Principle:** Districts choose what is taught — they should have meaningful input into what is tested
+
+-   The state sets a **core of required standards** that all districts must assess
+-   Districts **select the remaining standards** to align with their scope and sequence
+-   This makes assessment **proximal** to actual classroom instruction
+
+**Why This Matters:**
+
+-   Increases teacher buy-in by assessing content they are actively teaching
+-   Produces data that is immediately relevant to instructional decisions
+-   Preserves comparability for state accountability through the shared core
+
+::: notes
+This is a significant departure from traditional one-size-fits-all state assessments. We're asking: what if the assessment could flex to meet districts where they are? That's what local control over standard selection allows.
+:::
+
+------------------------------------------------------------------------
+
+## Actionable Information for Teachers
+
+**Reports delivered within 72 hours of assessment window close** — while the content is still being taught
+
+Reports available to **all stakeholder levels**: Administrators, Teachers, Parents, and Students
+
+**Each report includes:**
+
+-   The assessment items themselves
+-   Each student's item-level responses
+-   A scaled score (currently a prediction of the state assessment score)
+-   Student mastery status per standard
+
+::: notes
+The teacher report is the heart of the system. Teachers can see not just who got what wrong, but which specific answer choices students selected. This is the kind of diagnostic information that actually drives instructional change.
+:::
+
+------------------------------------------------------------------------
+
+## Accountability: Scaled Score Validity Evidence
+
+The cumulative scaled score aggregates performance across all time points and standards within a subject
+
+**Two years of evidence from two large Kansas districts:**
+
+$$R^2 \text{ between through-year scaled score and state assessment} = .70 \text{ to } .80$$
+
+-   Explains **70–80% of the variance** in end-of-year state assessment scores
+-   Performance categories linked to **KAP** (Kansas Assessment Program) levels
+-   Students receive a probability of being in each category — aggregated for state accountability
+
+::: notes
+This is the key validity evidence. An R-squared of .8 to .9 with the state test means our through-year score is doing real work. It's not just a classroom tool — it's a highly accurate leading indicator of state assessment performance.
+:::
+
+------------------------------------------------------------------------
+
+## Technical Architecture
+
+### Section 2: The Calibrated Scoring Architecture
+
+------------------------------------------------------------------------
+
+## Overview of TYCD Scoring Architecture
+
+-   All TYCD assessment items are selected-response (multiple choice and multi-select), machine-scored items offering four to six choices per item
+
+-   All scoring is automated within the IAS platform, completely eliminating human scorer involvement
+
+::: notes
+By eliminating human scorers entirely, the reliability question becomes: how well calibrated and consistent is the psychometric model? This is a fundamentally different — and more tractable — problem than inter-rater agreement.
+:::
+
+------------------------------------------------------------------------
+
+## The Two-Step Psychometric Pipeline
+
+```{r, include =FALSE}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 4.5
+
+library(ggplot2)
+
+# ── Node definitions ──────────────────────────────────────────────
+node_x   = c(1.0, 3.25, 5.5, 7.75, 10.0)
+node_y   = rep(2.5, 5)
+node_lbl = c("Quarterly\nAssessments\n(Q1–Q4)",
+             "Bayesian 3PL\nExplanatory IRT\n(per time × standard)",
+             "Time/Standard\nScores  (θ_ts)",
+             "Higher-Order\nFactor Model\n(SAM Framework)",
+             "Scaled Score\n& Performance\nCategories")
+node_type = c("obs", "proc", "obs", "proc", "obs")
+
+fill_obs  = "#D4E6F1"   # light blue  – observed/score nodes
+fill_proc = "#D5F5E3"   # light green – process nodes
+bdr_col   = "#003366"
+
+fills = ifelse(node_type == "obs", fill_obs, fill_proc)
+
+hw = 0.85   # half-width of boxes
+hh = 0.55   # half-height of boxes
+
+boxes = data.frame(
+  xmin = node_x - hw, xmax = node_x + hw,
+  ymin = node_y - hh, ymax = node_y + hh,
+  fill = fills
+)
+
+# ── Arrow segments (box edge to box edge) ────────────────────────
+arrows_df = data.frame(
+  x    = node_x[-5] + hw + 0.04,
+  xend = node_x[-1] - hw - 0.04,
+  y    = node_y[-5],
+  yend = node_y[-1]
+)
+
+# ── Build plot ────────────────────────────────────────────────────
+ggplot() +
+  geom_rect(data = boxes,
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = fill),
+            color = bdr_col, linewidth = 0.8, show.legend = FALSE) +
+  scale_fill_identity() +
+  geom_segment(data = arrows_df,
+               aes(x = x, xend = xend, y = y, yend = yend),
+               arrow = arrow(length = unit(0.25, "cm"), type = "closed"),
+               color = bdr_col, linewidth = 0.9) +
+  annotate("text", x = node_x, y = node_y, label = node_lbl,
+           size = 3.2, color = "#1a1a1a", lineheight = 1.1,
+           fontface = "bold") +
+  # Legend
+  annotate("rect", xmin = 0.1, xmax = 0.5, ymin = 1.3, ymax = 1.6,
+           fill = fill_obs, color = bdr_col) +
+  annotate("text", x = 0.65, y = 1.45, label = "Score / Output",
+           hjust = 0, size = 2.8, color = "#333333") +
+  annotate("rect", xmin = 0.1, xmax = 0.5, ymin = 0.9, ymax = 1.2,
+           fill = fill_proc, color = bdr_col) +
+  annotate("text", x = 0.65, y = 1.05, label = "Psychometric Process",
+           hjust = 0, size = 2.8, color = "#333333") +
+  xlim(0.0, 11.0) + ylim(0.6, 3.5) +
+  coord_fixed(ratio = 1) +
+  theme_void() +
+  theme(plot.background = element_rect(fill = "white", color = NA))
+```
+
+The psychometric pipeline involves two sequential steps:
+
+1.  **Step 1:** Calibrate each standard at each time point (Bayesian Explanatory 3PL IRT)
+2.  **Step 2:** Estimate a higher-order factor model for the overall scaled score (SAM framework)
+
+Each step carries **uncertainty forward** — measurement error more accurately reflects state our beliefs about student knowledge
+
+::: notes
+This diagram shows the full pipeline from quarterly test administration through to the final accountability score. Every step is Bayesian so that uncertainty compounds correctly rather than being discarded.
+:::
+
+------------------------------------------------------------------------
+
+## Level 1: Item Calibration and Field Testing
+
+-   The item development process utilizes an evidence-centered design review, initiating with explicit construct definitions that require relational understanding of the target standard
+-   Content experts, educators, and IAS psychometricians evaluate items against these construct definitions prior to field testing
+-   Three empirical calibration filters are applied during field trials:
+    -   Items measuring relational and extended (SOLO Levels 4–5) are used
+    -   Items susceptible to pattern matching without underlying conceptual understanding are removed
+    -   Items exhibiting differential item functioning (DIF) across required ESSA demographic subgroups are removed
+-   The resulting operational item pool empirically measures relational understanding equitably across the student population
+
+::: notes
+Every item must survive three empirical filters before entering the operational pool. This ensures we are measuring relational understanding — not surface recall or pattern matching — equitably across all student subgroups.
+:::
+
+------------------------------------------------------------------------
+
+## Step 1: Bayesian Explanatory 3PL IRT
+
+**Why calibrate separately by standard and time point?**
+
+-   Cannot assume the scale is time-invariant across quarters
+-   A standard measured in Q1 may function differently than in Q3 (after more instruction)
+
+**Model:** Bayesian Explanatory 3-Parameter Logistic IRT
+
+-   The explanatory IRT framework parameterizes discrimination, difficulty, and pseudo-guessing as direct functions of theoretically driven, fixed item features (e.g., semantic complexity, relational demands) rather than estimating item parameters freely
+-   All parameters utilize uninformative prior distributions
+-   3PL accounts for guessing — makes claims harder but more defensible
+-   Bayesian posteriors have **fatter tails** than normal — important with only 5 items per standard
+
+::: notes
+With only 5 items per standard, we don't have enough data for the posterior to have converged to normality. The Bayesian approach gives honest, wider uncertainty intervals under these conditions. The explanatory parameterization is key — it allows us to place scores on an invariant metric even as items change.
+:::
+
+------------------------------------------------------------------------
+
+## Standards-Level Measurement Model
+
+![](standardsmodel.png){fig-align="center"}
+
+## The 3PL Probability Function
+
+The base probability of student $j$ answering item $i$ correctly is defined by the standard 3PL functional form:
+
+$$P(X_{ij} = 1|\theta_j, a_i, b_i, c_i) = c_i + \frac{1 - c_i}{1 + \exp[-a_i(\theta_j - b_i)]}$$
+
+Where:
+
+-   $X_{ij}$ = response of student $j$ to item $i$
+-   $\theta_j$ = student ability (standard-level latent trait)
+-   $a_i$ = item discrimination placeholder (modeled as a function of item features)
+-   $b_i$ = item difficulty placeholder (modeled as a function of item features)
+-   $c_i$ = pseudo-guessing placeholder (modeled as a function of item features)
+
+::: notes
+This is the workhorse of the measurement model. The 3PL's pseudo-guessing parameter is particularly important here because we're working with selected-response items where guessing is a real concern.
+:::
+
+------------------------------------------------------------------------
+
+## Explanatory Parameterization and Structural Equations
+
+Within the explanatory architecture, individual item parameters are modeled as linear combinations of known item features using design matrices ($Z_a, Z_b, Z_c$) and link functions:
+
+$$\ln(a_i) = \sum_{k=1}^{K_a} Z_{aik}\beta_{ak} + \epsilon_{ai}$$
+
+$$b_i = \sum_{k=1}^{K_b} Z_{bik}\beta_{bk} + \epsilon_{bi}$$
+
+$$\text{logit}(c_i) = \sum_{k=1}^{K_c} Z_{cik}\beta_{ck} + \epsilon_{ci}$$
+
+-   Coefficient vectors ($\beta_{ak}, \beta_{bk}, \beta_{ck}$) map features to the 3PL parameters
+-   Residual error terms ($\epsilon_{ai}, \epsilon_{bi}, \epsilon_{ci}$) capture unobserved variance not explained by design features and are modeled as random item effects (Fox, 2010)
+
+::: notes
+The key innovation here is that item parameters are not estimated freely — they are constrained to be functions of known item features. This is what allows us to place new items on the same scale without disruption, and it is what makes the metric invariant across administrations.
+:::
+
+------------------------------------------------------------------------
+
+## Estimation
+
+-   To maintain metric consistency across administrations, fixed coefficient vectors are sampled from posterior distributions established in the previous administration year
+-   Parameterizing through feature matrices ($Z$) rather than discrete items places standard-level scores on an invariant, continuous metric, allowing new items to enter the analysis seamlessly (De Boeck & Wilson, 2004; Mislevy, Sheehan, & Wingersky, 1993)
+-   Parameters are estimated uniformly using Bayesian Markov Chain Monte Carlo (MCMC) methods across all districts
+-   This framework natively allows variance in the $\epsilon$ terms to propagate into the posterior distributions of student ability ($\theta_j$), yielding highly accurate conditional standard errors of measurement (De Boeck & Wilson, 2004; Jung et al., 2024)
+-   Applying the exact same algorithm and calibrated parameters to all students serves as the system's equivalent of standardized scorer training
+
+------------------------------------------------------------------------
+
+## A Note on Standard-Level Reporting
+
+Time/standard scores are **not** reported directly to teachers or used as the accountability metric
+
+-   They serve as **inputs** into the higher-order scaled score model
+-   This avoids over-interpreting subscores based on only 5 items
+-   Current evidence suggests the time/standard scores are **multidimensional** — they should not be treated as interchangeable subscores
+
+------------------------------------------------------------------------
+
+## Step 2: Higher-Order Factor Model
+
+Standard-level posterior distributions are aggregated into a subject-level accountability composite using a Bayesian higher-order confirmatory factor model
+
+-   This is achieved via a **Structural-After-Measurement (SAM) framework** mapping onto latent standard-level abilities ($\theta_{dj}$) (Rosseel & Loh, 2024)
+
+-   To propagate measurement error into the final accountability score, the model extracts $M$ independent draws (plausible values; Mislevy, Johnson, & Muraki, 1992) from the joint posterior distribution
+
+## Step 2: Higher-Order Factor Model
+
+The higher-order equation for standard $d$ on draw $m$ is:
+
+$$\theta_{dj}^{(m)} = \tau_d + \lambda_d\Theta_j + \delta_{dj}$$
+
+-   $\tau_d$ is the standard-specific intercept, $\lambda_d$ is the factor loading to the composite $\Theta_j$, and $\delta_{dj}$ is the normally distributed unique residual variance
+-   Final structural parameters and the composite score ($\Theta_j$) are aggregated across all $M$ draws natively within the MCMC chain
+
+------------------------------------------------------------------------
+
+## Higher-Order Factor Model
+
+![](homodel.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## Rationale for the SAM Architecture
+
+**The Problem with Joint Estimation:**
+
+-   Bifurcating the measurement and structural stages prevents the "interpretational confounding" associated with joint MCMC/maximum-likelihood estimation (Burt, 1976; Levy, 2017)
+-   In traditional multidimensional IRT (MIRT), the latent variable correlation matrix acts as a prior, which can induce aggressive shrinkage
+-   This "smushing" effect artificially pulls localized standard-level deficits toward a student's multidimensional mean, fundamentally corrupting the diagnostic purity of standard-level subscores
+
+------------------------------------------------------------------------
+
+## The Shrinkage Problem in Joint MIRT
+
+**Concretely:** If a student exhibits a severe, localized deficit on one standard but demonstrates high proficiency across all others:
+
+-   In a jointly estimated MIRT model, the strong positive covariance in the structural parameters will **artificially pull the aberrant standard-level estimate toward the student's multidimensional mean**
+-   The structural assumptions end up "smushing" the independent measurement effects together
+-   While joint estimation provides a statistically efficient summary of overall ability, it **fundamentally corrupts the diagnostic purity of the subscores**
+
+**This is the core tension:** statistical efficiency vs. diagnostic integrity
+
+------------------------------------------------------------------------
+
+## SAM: Preserving Diagnostic Integrity
+
+**The SAM Solution:**
+
+-   By adopting SAM, standard-level mastery is estimated firmly based on **empirical item responses** before structural constraints are applied (Rosseel & Loh, 2024)
+-   The structural model is fitted **after** the measurement model has established the latent trait locations
+-   This preserves **unbiased diagnostic integrity** of the standard-level scores while still yielding a statistically sound, error-propagated higher-order accountability metric
+
+## SAM: Preserving Diagnostic Integrity
+
+**Uniformity of Implementation:**
+
+-   The scoring chain is implemented identically for every student in every participating district
+-   There is no district-level variation in model parameters or factor loadings
+-   This uniformity is the system's equivalent of **standardized scorer training**: the same algorithm, calibrated to the same standards, applied to every student's responses
+
+::: notes
+The SAM approach gives us the best of both worlds: unbiased standard-level diagnostics and a properly error-propagated accountability composite. And because the implementation is identical across all students and districts, we have true standardization.
+:::
+
+------------------------------------------------------------------------
+
+## Why This Approach Works
+
+**Rationale for the higher-order model:**
+
+-   5-item standard samples are insufficient for standalone scores — the higher-order score aggregates evidence
+-   The higher-order score is **highly predictive** of the current state assessment score
+-   Time/standard score correlations suggest multidimensionality — not equivalent subscores
+-   Using posterior distributions as input means **error is allow to propagate** — harder to make claims, but more psychometrically accurate
+
+------------------------------------------------------------------------
+
+## Validity Evidence: Proportion of Variance in KAP Scores Explained
+
+| Grade | Math KAP $R^2$                 | ELA KAP $R^2$    |
+|-------|--------------------------------|------------------|
+| 2     | 0.708 (Grade 3 following year) | Not administered |
+| 3     | 0.736                          | 0.799            |
+| 4     | 0.671                          | 0.790            |
+| 5     | 0.792                          | 0.779            |
+| 6     | 0.771                          | 0.823            |
+| 7     | 0.725                          | 0.802            |
+| 8     | 0.766                          | 0.702            |
+| 10    | 0.679                          | 0.724            |
+
+------------------------------------------------------------------------
+
+## Validity Evidence: Higher-Order Model Fit (Mathematics)
+
+RMSEA values below 0.054 across all grades indicate good model fit of the quarterly standards ability estimates to the higher-order model.
+
+| Grade | RMSEA | CFI   | TLI   | N     |
+|-------|-------|-------|-------|-------|
+| 2     | 0.035 | 0.968 | 0.964 | 2,175 |
+| 3     | 0.048 | 0.947 | 0.942 | 3,681 |
+| 4     | 0.049 | 0.949 | 0.943 | 3,493 |
+| 5     | 0.054 | 0.944 | 0.939 | 3,618 |
+| 6     | 0.031 | 0.948 | 0.942 | 5,287 |
+| 7     | 0.035 | 0.943 | 0.936 | 5,190 |
+| 8     | 0.042 | 0.879 | 0.867 | 3,527 |
+| 10    | 0.021 | 0.904 | 0.893 | 3,611 |
+
+::: notes
+All RMSEA values are below the conventional .06 cutoff for good fit. CFI and TLI values are generally above .93, with Grade 8 being the lowest. These fit statistics support the unidimensional higher-order structure across all mathematics grades.
+:::
+
+------------------------------------------------------------------------
+
+## Validity Evidence: Higher-Order Model Fit (ELA)
+
+| Grade | RMSEA | CFI   | TLI   | N     |
+|-------|-------|-------|-------|-------|
+| 3     | 0.053 | 0.965 | 0.951 | 3,636 |
+| 4     | 0.029 | 0.988 | 0.984 | 3,465 |
+| 5     | 0.027 | 0.992 | 0.988 | 3,596 |
+| 6     | 0.028 | 0.982 | 0.977 | 5,260 |
+| 7     | 0.019 | 0.992 | 0.990 | 5,150 |
+| 8     | 0.067 | 0.904 | 0.873 | 3,507 |
+| 10    | 0.023 | 0.973 | 0.964 | 3,579 |
+
+::: notes
+ELA model fit is generally excellent, with most grades showing RMSEA below .03 and CFI/TLI above .96. Grade 8 ELA shows the weakest fit (RMSEA = .067, TLI = .873), which may warrant further investigation of the standard structure at that grade level.
+:::
+
+------------------------------------------------------------------------
+
+## Level 3: Annual Calibration and Quality Control
+
+-   The architecture undergoes systematic annual recalibration
+-   IAS conducts annual parameter drift analyses, flagging items with meaningful calibration shifts for expert review and potential removal
+-   Comprehensive DIF analyses are run annually on the operational pool for all required ESSA subgroups (e.g., students with disabilities, English learners, racial/ethnic minority groups) to detect and remove biased items
+
+------------------------------------------------------------------------
+
+## Scaled Score Performance Categories
+
+**Linking to state performance levels:**
+
+-   Categories linked to **KAP** (Kansas Assessment Program) performance levels (Levels 1–4)
+-   Each student receives a **probability distribution** across categories, not a single classification
+-   The aggregate of classroom probabilities is used for state accountability
+
+------------------------------------------------------------------------
+
+## Summary: A System Designed for Teachers and Accountability
+
+::::: columns
+::: {.column width="50%"}
+**For Teachers**
+
+-   Standards-aligned, timely data
+-   Item-level and student-level detail
+-   Reports within 96 hours
+-   Supports targeted intervention and grouping
+:::
+
+::: {.column width="50%"}
+**For Accountability**
+
+-   Scaled score predictive of state assessment
+-   Bayesian methods accurately reflect uncertainty in process
+-   Performance categories linked to KAP levels
+-   Full error propagation through two-step pipeline
+:::
+:::::
+
+**The vision:** An assessment system that serves both purposes — not by compromising either, but by being thoughtfully designed from the ground up
+
+::: notes
+This is the core pitch: you don't have to choose between a test that's useful for teachers and a test that's useful for accountability. With the right psychometric architecture, you can have both.
+:::

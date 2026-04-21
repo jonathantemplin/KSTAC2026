@@ -1,0 +1,158 @@
+
+/* Define IAS branding color variables based on image_0.png */
+:root {
+  --ias-blue-dark: #003366; /* Dark corporate blue */
+  --ias-blue-med: #0056b3; /* Medium corporate blue */
+  --ias-green: #006633; /* Corporate green */
+  --ias-text-main: #333333;
+  --ias-background-main: #ffffff;
+  --ias-link: #007bff;
+  --ias-link-hover: #0056b3;
+  --quarto-body-bg: var(--ias-background-main);
+  --quarto-body-color: var(--ias-text-main);
+}
+
+/* General body styling */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--ias-text-main);
+  background-color: var(--ias-background-main);
+}
+
+/* Main headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ias-blue-dark);
+  border-bottom: 2px solid var(--ias-blue-med); /* Subtle border with medium blue */
+  padding-bottom: 0.2em;
+  margin-top: 1.5em;
+}
+
+/* Specific styling for the main title h1 */
+h1.title {
+  color: var(--ias-blue-dark);
+  border-bottom: none;
+}
+
+/* Document Title Header Block */
+#title-block-header {
+  background-color: var(--ias-blue-dark);
+  color: #ffffff;
+  padding: 2em;
+  border-radius: 8px;
+  /* Replaced clemson_coe.png with IAS_Logo_Color.jpg */
+  background-image: url('IAS_Logo_Color.jpg');
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain; /* Adjust to fit the header */
+  padding-left: 150px; /* Make space for the logo */
+}
+
+#title-block-header .title {
+  color: #ffffff;
+}
+
+#title-block-header .subtitle {
+  color: #f0f0f0; /* Lighter text for subtitle */
+}
+
+/* Links */
+a {
+  color: var(--ias-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ias-link-hover);
+  text-decoration: underline;
+}
+
+/* Code blocks, using the main green for contrast */
+pre, code {
+  background-color: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: var(--ias-green); /* Code text color */
+}
+
+pre code {
+  color: var(--ias-green); /* Color of text inside pre tags */
+}
+
+/* Table of Contents */
+#TOC {
+  border: 1px solid var(--ias-blue-med);
+  background-color: #f9f9f9;
+  padding: 1em;
+  border-radius: 4px;
+}
+
+#TOC ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#TOC a {
+  color: var(--ias-blue-med);
+}
+
+#TOC a:hover {
+  color: var(--ias-blue-dark);
+}
+
+/* ── Reveal.js font-size overrides ── */
+.reveal {
+  font-size: 26px;
+  font-family: Arial, sans-serif;
+}
+
+.reveal h1 {
+  font-size: 1.8em;
+  color: var(--ias-blue-dark);
+  border-bottom: 2px solid var(--ias-blue-med);
+}
+
+.reveal h2 {
+  font-size: 1.3em;
+  color: var(--ias-blue-dark);
+  border-bottom: 2px solid var(--ias-blue-med);
+  padding-bottom: 0.15em;
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.reveal h3 {
+  font-size: 1.05em;
+  color: var(--ias-blue-med);
+  border-bottom: none;
+  margin-top: 0.3em;
+}
+
+.reveal .slides section {
+  padding: 10px 30px;
+}
+
+.reveal ul,
+.reveal ol {
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+
+.reveal table {
+  font-size: 0.85em;
+}
+
+.reveal p {
+  margin: 0.4em 0;
+  line-height: 1.4;
+}
+
+.reveal strong {
+  color: var(--ias-blue-dark);
+}
+
+/* Keep diagram widget iframes from overflowing */
+.reveal .slides section .html-widget {
+  width: 100% !important;
+  height: 85% !important;
+}
